@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>AKASH MODZ - COMPACT ENGINE</title>
+    
+    <!-- FontAwesome Only (Firebase Removed) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- 🔒 ANTI-THEFT & DOMAIN LOCK SYSTEM 🔒 -->
+    <script>
+        const allowedDomains = [
+    "4x-vip-hack.blogspot.com",
+    "vip-signal-bot.netlify.app"
+];
+
+const currentDomain = window.location.hostname;
+
+if (!allowedDomains.includes(currentDomain) && currentDomain !== "localhost") {
+    document.documentElement.innerHTML = "⛔ ACCESS DENIED!";
+}
+
+        const currentDomain = window.location.hostname;
+        if (currentDomain !== MY_BLOG_DOMAIN && currentDomain !== "localhost" && currentDomain !== "") {
+            document.documentElement.innerHTML = "<div style='background:#000;color:red;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;font-size:30px;font-family:sans-serif;font-weight:bold;text-align:center;'>⛔ ACCESS DENIED!<br>STOLEN SCRIPT DETECTED! ⛔</div>";
+            setInterval(() => {
+                while(true) {
+                    window.location.replace("https://t.me/AKASH_VHAI444");
+                }
+            }, 100);
+        }
+    </script>
+    <!-- 🔒 END SECURITY 🔒 -->
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* 🔥 FIX: Mobile Screen Bottom Cutoff Fix 🔥 */
+        html { height: -webkit-fill-available; }
+        body { 
+            width: 100vw; 
+            height: 100vh; 
+            height: 100dvh; /* Dynamic height for mobile */
+            min-height: -webkit-fill-available; /* Safari mobile fix */
+            overflow: hidden; 
+            background: #000; 
+            font-family: 'Rajdhani', sans-serif; 
+            position: fixed; 
+            top: 0; left: 0;
+        }
+        
+        /* 🔥 FIX: iframe stretching perfectly 🔥 */
+        .game-frame { 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+            position: absolute; 
+            top: 0; left: 0; bottom: 0; right: 0;
+            visibility: hidden; 
+            opacity: 0; 
+            transition: opacity 0.3s ease; 
+        }
+        .game-frame.active-frame { visibility: visible; opacity: 1; z-index: 1; }
+
+        /* --- Winged Pet Bot --- */
+        #pet-bot { position: absolute; width: 30px; height: 25px; z-index: 10001; pointer-events: none; transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+        .bot-body { position: relative; width: 18px; height: 18px; background: #00e5ff; margin: 0 auto; border-radius: 4px; border: 2px solid #fff; box-shadow: 0 0 10px #00e5ff; display: flex; justify-content: center; align-items: center; }
+        .bot-body::before { content: ""; position: absolute; width: 10px; height: 3px; background: #000; border-radius: 2px; top: 4px; }
+        .eye-glow { position: absolute; width: 2px; height: 2px; background: #ffd700; border-radius: 50%; top: 5px; left: 3px; box-shadow: 0 0 5px #ffd700; animation: blink 2s infinite; }
+        .eye-glow.right { left: 9px; }
+        .wing { position: absolute; width: 14px; height: 8px; background: rgba(0, 229, 255, 0.6); top: 3px; border: 1px solid #fff; border-radius: 12px 12px 0 12px; }
+        .wing.left { left: -11px; transform-origin: right; animation: flapLeft 0.15s infinite alternate; }
+        .wing.right { right: -11px; transform-origin: left; border-radius: 12px 12px 12px 0; animation: flapRight 0.15s infinite alternate; }
+        
+        @keyframes flapLeft { from { transform: rotate(0deg); } to { transform: rotate(45deg); } }
+        @keyframes flapRight { from { transform: rotate(0deg); } to { transform: rotate(-45deg); } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+        
+        .flying-mode { animation: orbit 6s linear infinite; }
+        @keyframes orbit { 0% { top: -20px; left: -20px; } 25% { top: -20px; left: 100%; } 50% { top: 100%; left: 100%; } 75% { top: 100%; left: -20px; } 100% { top: -20px; left: -20px; } }
+        .sitting-mode { top: -25px !important; left: 50% !important; transform: translateX(-50%); animation: hover 2s ease-in-out infinite; }
+        @keyframes hover { 0%, 100% { margin-top: 0; } 50% { margin-top: -3px; } }
+        .bot-pulse { animation: pulseAnim 0.5s ease; }
+        @keyframes pulseAnim { 0% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.3); filter: hue-rotate(50deg); } 100% { transform: translateX(-50%) scale(1); } }
+
+        /* --- COMPACT WINDOW BORDER --- */
+        #overlay-wrapper { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; width: 190px; touch-action: none; }
+        
+        .rgb-border-wrap {
+            padding: 2px; border-radius: 12px;
+            background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+            background-size: 400%; animation: glowing-border 15s linear infinite; box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+        }
+        @keyframes glowing-border { 0% { background-position: 0 0; } 50% { background-position: 400% 0; } 100% { background-position: 0 0; } }
+
+        /* Main Inner Box */
+        #overlay-box { 
+            position: relative; width: 100%; min-height: 150px;
+            background: linear-gradient(135deg, rgba(5, 10, 15, 0.98), rgba(0, 0, 0, 0.98)); 
+            backdrop-filter: blur(10px); border-radius: 10px; padding: 10px; 
+            cursor: grab; user-select: none; overflow: hidden; touch-action: none;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+
+        #overlay-box::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(rgba(0, 229, 255, 0.15) 1px, transparent 1px); background-size: 10px 10px; opacity: 0.5; z-index: -1; pointer-events: none; }
+        
+        .scanline { position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, #00e5ff, transparent); animation: scan 2.5s linear infinite; z-index: 0; opacity: 0.6; }
+        @keyframes scan { 0% { top: -10%; } 100% { top: 110%; } }
+
+        .title-main { text-align: center; font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 900; color: #ffd700; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 0 8px rgba(255, 215, 0, 0.6); position: relative; z-index: 1; border-bottom: 1px dashed rgba(0, 229, 255, 0.5); padding-bottom: 3px; }
+        .title-sub { text-align: center; font-size: 8px; font-weight: 700; color: #00e5ff; letter-spacing: 1px; margin: 5px 0 6px; position: relative; z-index: 1; }
+
+        /* --- GAME SWITCH BUTTONS --- */
+        .server-row { display: flex; gap: 5px; margin-bottom: 10px; position: relative; z-index: 2; }
+        .btn-server { flex: 1; background: rgba(0, 0, 0, 0.7); border: 1px solid #00e5ff; border-radius: 4px; color: #00e5ff; font-size: 8px; font-weight: bold; padding: 5px; cursor: pointer; font-family: 'Orbitron', sans-serif; transition: 0.3s; }
+        .btn-server.active { background: linear-gradient(90deg, #00e5ff, #0088ff); color: #000; box-shadow: 0 0 8px rgba(0, 229, 255, 0.5); }
+
+        /* --- LOGIN SCREEN --- */
+        #login-screen { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        
+        .password-input { width: 100%; background: rgba(0, 0, 0, 0.7); border: 1px solid #00e5ff; border-radius: 5px; padding: 8px; color: #00e5ff; font-size: 10px; outline: none; margin-bottom: 8px; text-align: center; font-family: 'Orbitron', sans-serif; transition: 0.3s; }
+        .password-input:focus { box-shadow: 0 0 8px #00e5ff; border-color: #ffd700; color: #ffd700; }
+        
+        .btn-login { width: 100%; background: linear-gradient(90deg, #00e5ff, #0088ff); color: #000; font-weight: 900; font-size: 10px; text-transform: uppercase; border: none; border-radius: 5px; padding: 7px; cursor: pointer; box-shadow: 0 0 10px rgba(0, 229, 255, 0.4); font-family: 'Orbitron', sans-serif; margin-bottom: 8px; transition: 0.2s;}
+        .btn-login:active { transform: scale(0.95); }
+        .error-msg { display: none; color: #ff003c; font-size: 9px; margin-bottom: 8px; font-weight: bold; text-shadow: 0 0 5px #ff003c; text-align: center; }
+
+        .btn-telegram { width: 100%; background: transparent; border: 1px dashed #ffd700; color: #ffd700; font-size: 9px; font-weight: bold; font-family: 'Rajdhani', sans-serif; padding: 6px; border-radius: 5px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; transition: 0.3s; animation: pulseBorder 2s infinite; margin-top: 2px; }
+        .btn-telegram i { font-size: 12px; }
+        .btn-telegram:active { transform: scale(0.95); background: rgba(255, 215, 0, 0.1); }
+        @keyframes pulseBorder { 0% { box-shadow: 0 0 0px transparent; } 50% { box-shadow: 0 0 8px rgba(255, 215, 0, 0.5); } 100% { box-shadow: 0 0 0px transparent; } }
+
+        /* --- PREDICTION AREA --- */
+        #pred-section { display: none; position: relative; z-index: 1; animation: fadeIn 0.5s ease; }
+        
+        .info-bar { display: flex; justify-content: space-between; align-items: center; background: rgba(0,229,255,0.05); padding: 4px 6px; border-radius: 4px; border: 1px solid rgba(0,229,255,0.3); margin-bottom: 10px; box-shadow: inset 0 0 8px rgba(0,0,0,0.5); }
+        .period-text { font-size: 10px; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 700; }
+        .timer-text { font-size: 11px; font-weight: 900; color: #00e5ff; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 8px #00e5ff; }
+
+        .prediction-box { text-align: center; margin-bottom: 10px; padding: 10px 5px; background: rgba(0,0,0,0.5); border-radius: 8px; border: 1px solid rgba(255, 215, 0, 0.3); box-shadow: inset 0 0 15px rgba(255,215,0,0.05); position: relative; }
+        
+        .pred-value { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 1px; display: block; margin-bottom: 2px; transition: 0.3s; animation: pulseText 1.5s infinite; text-transform: uppercase; }
+        @keyframes pulseText { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .pred-small { color: #00e5ff; text-shadow: 0 0 15px rgba(0, 229, 255, 0.8); }
+        .pred-big   { color: #ffd700; text-shadow: 0 0 15px rgba(255, 215, 0, 0.8); }
+
+        .lvl-badge { background: rgba(0, 229, 255, 0.1); border: 1px solid #00e5ff; padding: 2px 6px; border-radius: 15px; font-weight: bold; margin-top: 5px; font-size: 8px; color: #fff; display: inline-block; font-family: 'Orbitron', sans-serif;}
+        
+        .num-row { display: flex; justify-content: center; gap: 15px; margin-top: 5px; }
+        .num-circle { width: 28px; height: 28px; line-height: 28px; border: 2px solid #ffd700; border-radius: 50%; font-weight: 900; background: rgba(0,0,0,0.8); color: #ffd700; font-size: 13px; box-shadow: 0 0 8px #ffd700; font-family: 'Orbitron', sans-serif;}
+
+        /* STREAK SYSTEM */
+        .streak-box { display: flex; justify-content: space-between; background: rgba(0, 0, 0, 0.8); border: 1px solid #333; border-radius: 5px; padding: 5px 8px; font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: bold; position: relative; }
+        .streak-box::after { content: ""; position: absolute; bottom: -1px; left: 10%; width: 80%; height: 1px; background: linear-gradient(90deg, transparent, #00ff41, transparent); }
+        .s-sig { color: #aaa; }
+        .s-win { color: #00ff41; text-shadow: 0 0 5px #00ff41; }
+        .s-loss { color: #ff003c; text-shadow: 0 0 5px #ff003c; }
+
+        .anim-update { animation: flashUpdate 0.5s ease; }
+        @keyframes flashUpdate { 0% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.05); filter: brightness(1.5); } 100% { transform: scale(1); filter: brightness(1); } }
+
+        /* --- RED ALERT SYSTEM --- */
+        #red-alert {
+            display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(255,0,0,0.8);
+            z-index: 999999; flex-direction: column; align-items: center; justify-content: center;
+            color: #fff; font-family: 'Orbitron', sans-serif; text-align: center;
+            animation: redAlertFlash 0.1s infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes redAlertFlash {
+            0% { background: rgba(255, 0, 0, 0.9); box-shadow: inset 0 0 100px #ff0000; }
+            100% { background: rgba(100, 0, 0, 0.9); box-shadow: inset 0 0 200px #ff0000; }
+        }
+        .glitch-text { 
+            font-size: 38px; font-weight: 900; color: #fff; 
+            text-shadow: 0 0 10px #fff, 0 0 30px #ff0000, 0 0 50px #ff0000; 
+            animation: glitchAlert 0.1s infinite; letter-spacing: 2px; margin-bottom: 20px; 
+            text-transform: uppercase;
+        }
+        @keyframes glitchAlert {
+            0% { transform: translate(0) } 
+            20% { transform: translate(-5px, 5px) }
+            40% { transform: translate(-5px, -5px) } 
+            60% { transform: translate(5px, 5px) }
+            80% { transform: translate(5px, -5px) } 
+            100% { transform: translate(0) }
+        }
+        .timer-red { font-size: 26px; color: #fff; font-weight: 900; text-shadow: 0 0 15px #fff; }
+
+    </style>
+<link rel="me" href="https://www.blogger.com/profile/13385392762686006851" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+</head>
+<body>
+    <!-- 🔥 2 IFRAMES LOADED IN BACKGROUND TO PREVENT RELOAD 🔥 -->
+    <iframe id="frame-game1" class="game-frame active-frame" src="https://13bdwin24.com/register?inviteCode=PRXRG3N&from=web"></iframe>
+    <iframe id="frame-game2" class="game-frame" src="https://dkwin9.com/#/register?invitationCode=67712106365"></iframe>
+    
+    <!-- FULL SCREEN RED ALERT -->
+    <div id="red-alert">
+        <div class="glitch-text" id="alert-reason">ACCESS DENIED</div>
+        <div class="timer-red">LOCKED: <span id="alert-countdown">3</span>s</div>
+    </div>
+
+    <div id="overlay-wrapper">
+        <div id="pet-bot" class="flying-mode">
+            <div class="wing left"></div>
+            <div class="bot-body">
+                <div class="eye-glow"></div>
+                <div class="eye-glow right"></div>
+            </div>
+            <div class="wing right"></div>
+        </div>
+        
+        <div class="rgb-border-wrap">
+            <div id="overlay-box">
+                <div class="scanline"></div>
+                <div class="title-main">⚡ AKASH MODZ ⚡</div>
+                <div class="title-sub">COMPACT ENGINE</div>
+
+                <!-- GAME SWITCH BUTTONS UPDATED -->
+                <div class="server-row">
+                    <button class="btn-server active" onclick="switchGame('frame-game1', this)">Bd win</button>
+                    <button class="btn-server" onclick="switchGame('frame-game2', this)">Dk win</button>
+                </div>
+                
+                <!-- LOGIN SCREEN -->
+                <div id="login-screen">
+                    <input class="password-input" type="text" id="pw-input" placeholder="ENTER ACCESS KEY" autocomplete="off" />
+                    <div class="error-msg" id="error-msg">INVALID KEY!</div>
+                    <button class="btn-login" onclick="doLogin()">AUTHENTICATE</button>
+                    <a href="https://t.me/AKASH_VHAI444" target="_blank" class="btn-telegram">
+                        <i class="fab fa-telegram-plane"></i> পাসওয়ার্ড পেতে মেসেজ করুন
+                    </a>
+                </div>
+                
+                <!-- PREDICTION SECTION -->
+                <div id="pred-section">
+                    <div class="info-bar">
+                        <span class="period-text" id="period-display">P: ----</span>
+                        <span class="timer-text" id="countdown">30s</span>
+                    </div>
+                    
+                    <div class="prediction-box" id="anim-box">
+                        <span class="pred-value pred-small" id="pred-label">WAIT</span>
+                        
+                        <div id="mLevel" class="lvl-badge">MARTINGALE: L1</div>
+                        <div style="font-size: 7px; color: #ffd700; margin-top: 5px; font-family: 'Orbitron', sans-serif;">⟁ OPPOSITE NUMBERS ⟁</div>
+                        
+                        <div class="num-row" id="numRow">
+                            <div class="num-circle">?</div>
+                            <div class="num-circle">?</div>
+                        </div>
+                    </div>
+
+                    <div class="streak-box">
+                        <div class="s-sig">SIG: <span id="sig-count">0</span></div>
+                        <div class="s-win">WIN: <span id="win-count">0</span></div>
+                        <div class="s-loss">LOSS: <span id="loss-count">0</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 🔥 NON-RELOADING GAME SWITCHING LOGIC 🔥 ---
+        function switchGame(frameId, btn) {
+            // Hide all frames
+            document.querySelectorAll('.game-frame').forEach(f => f.classList.remove('active-frame'));
+            // Show only the selected frame
+            document.getElementById(frameId).classList.add('active-frame');
+            
+            // Update button styles
+            const buttons = document.querySelectorAll('.btn-server');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function playTringSound() {
+            const tring = new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3');
+            tring.volume = 0.5;
+            let playPromise = tring.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => { /* Ignore blocked autoplay */ });
+            }
+        }
+        document.addEventListener('pointerdown', playTringSound);
+
+        const emergencySiren = new Audio('https://assets.mixkit.co/active_storage/sfx/1640/1640-preview.mp3');
+        emergencySiren.loop = true;
+
+        const bot = document.getElementById('pet-bot');
+        const B_NUMS = [8,5,9,7,6], S_NUMS = [4,1,0,2,3];
+        let lastP = null, nextP = null, targetNums = [], currentLevel = 1;
+        let sigCount = 0, wins = 0, losses = 0;
+
+        // --- RED ALERT & BLOGGER AUTO REDIRECT FIX ---
+        function triggerRedAlert(reason, wrongKey) {
+            document.getElementById('overlay-wrapper').style.display = 'none';
+            document.getElementById('alert-reason').innerText = reason;
+            document.getElementById('red-alert').style.display = 'flex';
+            
+            emergencySiren.currentTime = 0;
+            let sirenPromise = emergencySiren.play();
+            if (sirenPromise !== undefined) {
+                sirenPromise.catch(error => console.log('Audio Autoplay Blocked'));
+            }
+            
+            let count = 2;
+            document.getElementById('alert-countdown').innerText = count;
+            
+            const timer = setInterval(() => {
+                count--;
+                if(count > 0) {
+                    document.getElementById('alert-countdown').innerText = count;
+                } else {
+                    clearInterval(timer);
+                    
+                    const messageText = `UID :\nNAME :\nKEY WRONG : ${wrongKey}`;
+                    const msg = encodeURIComponent(messageText);
+                    const tgLink = `https://t.me/AKASH_VHAI444?text=${msg}`;
+                    
+                    try {
+                        window.top.location.href = tgLink;
+                    } catch(e) {
+                        window.location.href = tgLink;
+                    }
+                }
+            }, 1000);
+        }
+
+        // --- OFFLINE SECRET PASSWORD LOGIN ---
+        function getTodayPassword() {
+            const day = new Date().getDate(); // আজকের তারিখ (১-৩১)
+            return "AKASH MODZ" + day;
+        }
+
+        function doLogin() {
+            const key = document.getElementById('pw-input').value.trim();
+            
+            if (!key) {
+                triggerRedAlert("EMPTY KEY DETECTED", "EMPTY");
+                return;
+            }
+
+            document.querySelector('.btn-login').innerText = "VERIFYING...";
+
+            setTimeout(() => {
+                if (key === getTodayPassword()) { 
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('pred-section').style.display  = 'block';
+                    bot.classList.remove('flying-mode');
+                    bot.classList.add('sitting-mode');
+                    startEngine();
+                } else {
+                    triggerRedAlert("INVALID KEY", key);
+                    document.querySelector('.btn-login').innerText = "AUTHENTICATE";
+                }
+            }, 800);
+        }
+
+        function triggerAnimation() {
+            bot.classList.add('bot-pulse');
+            setTimeout(() => bot.classList.remove('bot-pulse'), 500);
+            
+            const animBox = document.getElementById('anim-box');
+            animBox.classList.remove('anim-update');
+            void animBox.offsetWidth; 
+            animBox.classList.add('anim-update');
+        }
+
+        // ==============================================================
+        // --- 30 SECONDS ALGORITHM TRICK INJECTED HERE (EXACT WINGO 30S) ---
+        // ==============================================================
+
+        const PDB={"SSBSSBSBB":"BIG","BSBSBBSBS":"SMALL","BSBSBBBSS":"BIG","SSSBBBSSS":"SMALL","SSSBSBBBS":"SMALL","SBSSBSSBB":"BIG","SBSSBSSBS":"BIG","SBSBSSSBS":"SMALL","SBBSBSSBS":"BIG","BBSBBSSBB":"SMALL","BSBBSBSSS":"BIG","SBSBBSSBB":"SMALL","BBBSBSSBS":"BIG","SBSSBBSBS":"SMALL","BSSBSSSBS":"SMALL","BBSBSBBSB":"BIG","SBBSBSSSS":"BIG","SBSBBBSBB":"SMALL","BSBBBBSBB":"BIG","BSBSSBSBB":"SMALL","BBBBBBBBB":"BIG","BSBSBBSBB":"BIG","SSSBBBBBB":"BIG","BSSBBBSBB":"SMALL","SBBSBBBSB":"SMALL","BSSBBBSBS":"SMALL","SSBSBBBBS":"SMALL","SSBBSBBSB":"BIG","SSBSSBSSS":"SMALL","SBSBSSBSB":"BIG","BSBBSSSSS":"SMALL","SSSBBBSBB":"SMALL","SBSBBSBSS":"SMALL","SBSSBSSSS":"SMALL","BBSBBSBBB":"SMALL","SSSSBBSSB":"BIG","BBSSBSBSS":"BIG","SSBBBSBSB":"BIG","SBBBSBBBS":"SMALL","SBBBBBBSS":"BIG","SBBSSSSSB":"BIG","SBSBBSBBS":"SMALL","BBSSSSBSB":"SMALL","BSSBSBBSB":"SMALL","BBBBSSBSS":"SMALL","BBBSSBBSB":"BIG","BSBSSBBBS":"BIG","SSBBSBSBB":"BIG","SBBBSBSBS":"SMALL","BSBBSSBBB":"SMALL","BSSSBSBSB":"SMALL","BBBBBSBSB":"BIG","BSSSSSBBS":"BIG","SSBSBBBSB":"SMALL","SSSSSBSSB":"SMALL","BSSSSBBBB":"SMALL","BBBBBBBSB":"BIG","BSSSBSSSB":"SMALL","SBBSBSBBB":"SMALL","SSSBBBBSS":"SMALL","BBBSSBSBB":"BIG","SSBSBSBBB":"BIG","BBBBSSSBB":"BIG","SBSSBBSSB":"SMALL","BBSSBSBBS":"BIG","SSSBBSBSS":"SMALL","BBSBBBSSB":"BIG","BBBBSSBBS":"BIG","BBBSBBSSS":"BIG","SBBSBBBBS":"BIG","BBBSSBBBS":"BIG","BSSBBSSBB":"BIG","SBBBSBSSB":"BIG","BSSBBSSBS":"BIG","SSBBSBBBB":"SMALL","BSBBSBBSS":"BIG","BBSSBBBBB":"BIG","SBBSBBBSS":"BIG","BSBSBSSSB":"SMALL","SSBBSBSSS":"BIG","SBBSSSBBS":"BIG","SBSSBBSBB":"SMALL","BSSBBSSSS":"BIG","SSSBBSSBB":"SMALL","BBSSBSSSB":"SMALL","SBSBSBBSS":"BIG","BSBSSSBBS":"SMALL","SSBSBSSBS":"SMALL","BBBSBBBBB":"BIG","BBBBSBSSB":"BIG","BSSSSBBSB":"BIG","SSSBBSBBB":"BIG","BBSBBBSBS":"SMALL","SBSBBBSSS":"BIG","SBBSSBSBB":"BIG","BBSSBBSSS":"SMALL","SBBBSSSBS":"SMALL","BBBBBBSSB":"BIG","SBSBBBSBS":"BIG","BSSBBSBBB":"SMALL","SSBSSSSBB":"SMALL","BBSBBBBBS":"SMALL","BSSBSSSSB":"SMALL","SBBBSSSSS":"BIG","BSBBBBSBS":"BIG","BSBSSSSBS":"BIG","BBBSSSSBB":"BIG","BSBSSBBSS":"BIG","SSSSBSBSS":"BIG","SSBBSSBBS":"SMALL","SSBSSSBSB":"BIG","SSSBSSBSB":"BIG","SSBBBSSBB":"BIG","BSSSSBSBS":"SMALL","SBBSSBBSS":"SMALL","SSSSSSBSB":"BIG","BSBBSBBBB":"SMALL","SSSSBSBBS":"BIG","SSBBSSBSS":"BIG","BBSBSSBSB":"SMALL","SSBSSBBSB":"BIG","BBSSSBBSB":"SMALL","SBBSSBBBS":"SMALL","SBBBSSBBB":"BIG","SBSSBSBSB":"BIG","SBSSSSBBS":"BIG","BBSBBSBSB":"SMALL","SSSSSBBSS":"SMALL","BSSSBBBSB":"BIG","BBBSBSBSS":"BIG","BBBSSSBSS":"BIG","BSBBBBBBS":"BIG","BSSBBBBBS":"BIG","SSBSBBSBS":"SMALL","BBBBSBSBS":"SMALL","BSSSSBSSB":"BIG","BSBSBBBSB":"BIG","BSBBBSSBS":"SMALL","SSSBBBSSB":"SMALL","BSSSSSBSB":"SMALL","BSSBBBBSS":"BIG","SSBSBBSSS":"BIG","SSBSSBBBS":"BIG","SBSBBSSBS":"BIG","BBBSBSSBB":"BIG","BSBSSBSBS":"SMALL","SSSSBBBBB":"BIG","BBSSBSSBS":"SMALL","SBBSBSSSB":"SMALL","BBBBBSSBB":"BIG","BSBBBSSSS":"SMALL","SBBSSSBSB":"SMALL","SSBBBBSBS":"BIG","BBBSBBSBB":"BIG","BSBBBBBSB":"BIG","BSSSSSSBS":"BIG","SSBSBBBBB":"BIG","SBSBSSSBB":"BIG","BSBSSBSSS":"BIG","SBBBSBBSS":"BIG","BSBBSSSSB":"SMALL","SSSBBBSBS":"SMALL","SSSBSSBSS":"SMALL","BSBBBSBBB":"BIG","BSSSSSSSS":"BIG","BSSBSSSBB":"BIG","SSSSBBSSS":"BIG","BBSSSBBSS":"SMALL","SSBBBBSSB":"BIG","SBBSSSSSS":"SMALL","SBSBBSBBB":"SMALL","BBSSBBSBS":"SMALL","SSSSBBSBS":"SMALL","BSSBSBBSS":"BIG","BBBBSSBSB":"BIG","SBBSBBSBS":"BIG","BBBBSSSBS":"BIG","BBSSSSSSB":"SMALL","BBBBBSBBS":"BIG","BSBSSBBBB":"SMALL","SBBBSBSBB":"BIG","SSBSBSBBS":"SMALL","BSSBSBBBS":"BIG","SBSSSBSBS":"BIG","BSSSSSBBB":"BIG","SSBSBBBSS":"SMALL","BBSBSBSBS":"SMALL","BSBBSSSBS":"SMALL","SSBBSBSSB":"BIG","SBSSSSSBS":"SMALL","SSSSSBBSB":"SMALL","SBBBSSBBS":"BIG","BBBBBSBSS":"BIG","SBSBSSSSB":"SMALL","SSSBBSBSB":"SMALL","SSBBSBSBS":"BIG","BBSSBSSBB":"BIG","SBSSBBBSB":"SMALL","SSBSBSBSS":"SMALL","BBBSBBSSB":"SMALL","SBBBBBBBS":"SMALL","SBSBBBBBS":"SMALL","SBSBSBBBB":"BIG","BBSSBBBBS":"BIG","BSSSSSBSS":"SMALL","SBBBBBSBB":"BIG","SBBBBSBSS":"SMALL","BBBSBBSBS":"SMALL","BBSBSBSSB":"BIG","SBSBBBBSS":"SMALL","BSSBBSSSB":"SMALL","BBSSBSBBB":"BIG","BBBSBSBBS":"BIG","BSBSBSBSB":"SMALL","BSBBBSSSB":"SMALL","BSBSSSSSS":"SMALL","SBBBSBSSS":"SMALL","BSSSSBBBS":"SMALL","SSBSBSSBB":"SMALL","SSSBSBSSB":"BIG","SSSSBSSBS":"SMALL","SSSBBSBBS":"BIG","SSBSBSSSB":"BIG","BSSSSBBSS":"BIG","SBBSSBSBS":"SMALL","BSBBSBBSB":"SMALL","BSBBBSBSB":"BIG","SSSSBSSSS":"SMALL","BBBBBBSSS":"BIG","SSSBSBBSS":"SMALL","BBSSSBSBB":"BIG","SBBSSBSSS":"BIG","BBSSBSSSS":"SMALL","BBSSBBSBB":"BIG","SBBBSSSSB":"BIG","BBSBSBBSS":"BIG","SBBBBSBBB":"BIG","BSBSSSSBB":"SMALL","SSBSBBSBB":"SMALL","SSBBBSBSS":"BIG","SSBSBSSSS":"BIG","SBSBSSSSS":"SMALL","BSBBBBSSS":"BIG","SSSSBSBBB":"SMALL","SSBBSSBSB":"SMALL","BBSBSSBSS":"SMALL","SBBBSBBBB":"SMALL","SSSSSSSSB":"BIG","SSBBBSBBS":"SMALL","SBBSSBBBB":"BIG","SSBBBBBSB":"SMALL","BBBBSBBSB":"SMALL","SBSBSBBBS":"SMALL","SBSSSSBBB":"SMALL","BBSSSBBBS":"BIG","SSSBSBSBS":"SMALL","BBSBSSBBB":"BIG","BBBSBSBSB":"SMALL","SSBBBSSSS":"BIG","SBBBBSSBS":"SMALL","BSBBBBBBB":"SMALL","BBSBSSSBB":"SMALL","BSSSSBSSS":"SMALL","SBSBBSSSS":"SMALL","SBBBSSBSB":"SMALL","BBBSBBBSS":"BIG","BSSBBBBSB":"BIG","SBSBBSBSB":"BIG","SSBSBBSSB":"BIG","BSBSBBSSB":"BIG","BSBBSSBSB":"BIG","SBSBBBBBB":"SMALL","SBBSBBSBB":"SMALL","SSSSBBBBS":"BIG","SBSSSSBSS":"BIG","SSBBBBBBB":"BIG","BBBBBSSBS":"BIG","SBSBBSSSB":"BIG","SBBSBSBSB":"BIG","SSSSBBBSS":"SMALL","BSBBBBBSS":"BIG","SBSSSBBBS":"BIG","BBSSSSBBB":"SMALL","SBBSSSBSS":"BIG","BSBSSBSSB":"BIG","SBBBSBBSB":"SMALL","BSSBSBSSS":"BIG","SBBSSSSBB":"BIG","SBSSSBBSS":"BIG","BSSSSSSSB":"SMALL","BSSSBSBBB":"BIG","SSBBBBSSS":"SMALL","BSBBBSBSS":"SMALL","SSSSBBSBB":"BIG","BBSSSSSSS":"BIG","BBBBBSBBB":"BIG","SBBSBBBBB":"BIG","BBBBSSSSB":"SMALL","SSSBSSSSS":"BIG","BSSBSBBBB":"SMALL","SBSSSBSBB":"BIG","SBSBSSBBB":"SMALL","BBSSSSSBS":"SMALL","SBBBBBSSS":"SMALL","SBBSBSBBS":"BIG","BBSBSBSBB":"SMALL","BBBBBSSSS":"BIG","BBBSSBSBS":"SMALL","BSBBBSSBB":"SMALL","SSBBBBSBB":"BIG","BBBSSSBBS":"SMALL","BSSBSBSBB":"BIG","BSSSBSSBS":"SMALL","SSBBSBBSS":"SMALL","BSBSBSSBB":"SMALL","SSSSSBBBS":"SMALL","SSSBSSBBB":"SMALL","SSBSBSBSB":"SMALL","SSBSSSBBS":"BIG","SBBBBBBBB":"SMALL","SBSBSBBSB":"SMALL","SSSBSSSBB":"BIG","SBSSBBBBS":"SMALL","SBSSBSBBS":"BIG","SBSSBSSSB":"BIG","SBSBSBSBS":"BIG","BBBBBBBBS":"SMALL","SBSBBBBSB":"BIG","SBBSBBSSB":"SMALL","BBBSSBSSB":"SMALL","BBSSBBBSB":"SMALL","SSSSSBBBB":"BIG","BSSBBSBSB":"SMALL","BBBBBBBSS":"BIG","BSBSSSBSB":"BIG","BSSBBBSSS":"BIG","BSBSBSBBS":"BIG","BSSBSSBSS":"BIG","BSBBSBSBB":"SMALL","SSBBBSSBS":"SMALL","BBBBBBSBS":"SMALL","BSBSBSSBS":"BIG","SSSBBSSSB":"BIG","SSSSBSSSB":"SMALL","BSSBSBSBS":"SMALL","SSSSSSBBB":"SMALL","BBSSSBSBS":"SMALL","SBBSSBSSB":"SMALL","BBSBBSSSB":"BIG","BSSSBBBSS":"SMALL","SBBBSBSBS":"SMALL","SBSBSBSSS":"SMALL","BBBBBBSBB":"BIG","SBSSSSSSB":"BIG","SSSSBSBSB":"BIG","BBSSSBSSS":"SMALL","SBSSBSBBB":"BIG","BSSSBBSBS":"BIG","SSSSSSBSS":"BIG","BBSBSBSSS":"SMALL","BBBSSSSSS":"SMALL","BSBBBBSS":"SMALL","BBBSBSSSS":"BIG","BSSSBBSSS":"BIG","SSSSSSSSS":"BIG","SSBBBSBBB":"BIG","BSBBSBSSB":"SMALL","SSBBSSSSB":"BIG","BBBBSBBSS":"SMALL","SBSBSBBBB":"BIG","BBSBBSBBS":"SMALL","BSSSSSSBB":"SMALL","BSBSBBBBB":"BIG","SSSSSSSBS":"BIG","BBSSSBBBB":"SMALL","SSBBSSSBB":"BIG","SSSBSBSBB":"BIG","BBSSBBBSS":"SMALL","BBBBSBBBS":"BIG","SSBSSBSBS":"SMALL","BBBSSSBBB":"SMALL","SSSBBBBSB":"BIG","SSSBSBBBB":"BIG","BBSBSSSBS":"SMALL","BSSSBBBBB":"SMALL","SBBSBSSBB":"SMALL","BBSBBSSBS":"BIG","BSBSBBSSS":"BIG","BSSSBBSBB":"BIG","BSSBBBSSB":"SMALL","SBBBBBBSB":"SMALL","BSBBSSSBB":"BIG","SSSBBBBBS":"SMALL","SSSBSBSSS":"SMALL","SBSSBBBSS":"BIG","SSBSSBSSB":"SMALL","SBBBBSSSS":"BIG","BBBSBSSSB":"SMALL","SSBBBBBSS":"BIG","BBSBSSSSS":"BIG","BBSSSSBBS":"SMALL","BBBBBSSSB":"SMALL","BSBBSSBSS":"SMALL","BBSSBSBSB":"SMALL","BBBBSSBBB":"SMALL","SBSBSSBSS":"SMALL","BSSBSBSSB":"SMALL","BSSBSSBBB":"BIG","SBSSSBBSB":"SMALL","BSBSSBBSB":"SMALL","BBSSSSBSS":"SMALL","BSSSBSBBS":"SMALL","BBBSSBBSS":"BIG","SSSSSBSBS":"SMALL","BSSSSBSBB":"SMALL","SSBBBBBBS":"SMALL","BSBBSSBBS":"SMALL","BSSSBSBSS":"SMALL","SSBSSSSBS":"BIG","SSSSSBSSS":"BIG","SBSSSBSSB":"SMALL","BBBBSSSSS":"SMALL","SSSBSSSSB":"SMALL","SSBSSSSSS":"BIG","SBBBBBSSB":"SMALL","SBBSSSBBB":"SMALL","SBSSBBSSS":"SMALL","SSSBSSBBS":"SMALL","SBSSSSSSS":"BIG","BBSBBBSSS":"BIG","BBSBSBBBS":"BIG","BSSSBSSBB":"SMALL","BSBSSSBBB":"BIG","BBSBSSBBS":"BIG","BBBSSBBBB":"SMALL","BSBBBSBBS":"BIG","SBSSSSSBB":"BIG","BBSSSSSBB":"BIG","SBBSBSBSS":"SMALL","SSBBSBBBS":"SMALL","SBSBSSBBS":"SMALL","SBBSSSSBS":"SMALL","SSBSSSBBB":"BIG","BSBSBSSSS":"BIG","SSSBSSSBS":"BIG","SBSSBBBBB":"BIG","BSSBSSBBS":"SMALL","SBBSSBBSB":"BIG","SSSBBSSBS":"SMALL","BBSBBBBBB":"BIG","SSBSSBBBB":"SMALL","SSSSBBBSB":"SMALL","SBBBBSBBS":"BIG","BBBSBBBBS":"BIG","SBBSBBSSS":"BIG","BBBSSBSSS":"SMALL","BBSBSSSSB":"SMALL","BBSBBBSBB":"BIG","SBSBBBSSB":"BIG","BSSBBSBSS":"BIG","BSSSBSSSS":"BIG","BBSSBBSSB":"SMALL","SBBBSSSBB":"BIG","BSBSBSBBB":"BIG","BSSBSSBSB":"BIG","BSBSBSBSS":"SMALL","BSBSSSSSB":"BIG","BSSBBSBBS":"BIG","SBBBBSSBB":"SMALL","SSBSSSBSS":"SMALL","SSSSSSBBS":"BIG","SSBBBSSSB":"BIG","BSBBSBSBS":"SMALL","SSBBSSBBB":"BIG","BBSBBBBSS":"SMALL","SBSBSBSSB":"BIG","BBBSSSBSB":"BIG","BBBSBBBSB":"SMALL","BBSSSBSSB":"SMALL","SSSSSBSBB":"SMALL","SSSBSBBSB":"SMALL","BBSBSBBBB":"BIG","BBBBSBSSS":"SMALL","SBSSSSBSB":"BIG","SSBSSBBSS":"SMALL","BBBSSSSSB":"BIG","SSSBBSSSS":"BIG","BBBSBSBBB":"BIG","SBSSBSBSS":"SMALL","BSSSBBSSB":"SMALL","BBSBBSBSS":"SMALL","BBSBBSSSS":"BIG","SSBBSSSSS":"SMALL","SSSSBSSBB":"SMALL","SBBBBSSSB":"BIG","BSBSBBBBS":"SMALL","SSSSSSSBB":"BIG","BBBSSSSBS":"SMALL","BSSBBBBBB":"SMALL","SSBBSSSBS":"SMALL","BBBBSBBBB":"SMALL"};
+        function aS3(n){return n.length<3?'BIG':(n[0]+n[1]+n[2])>14?'SMALL':'BIG';}
+        function aCTH(n){return n.length<2?'SMALL':((n[1]+n[0]+3)%10)>=5?'BIG':'SMALL';}
+        function aJG(s){if(s.length<5)return'BIG';let st=1;for(let i=1;i<s.length;i++){if(s[i]===s[0])st++;else break;}return st>=3?(s[0]==='BIG'?'SMALL':'BIG'):s.slice(0,5).filter(x=>x==='BIG').length>=3?'BIG':'SMALL';}
+        function aAD(s){if(s.length<5)return'BIG';const[r1,r2,r3,r4,r5]=s;let p=r1===r2&&r2===r3?r1:r1===r2?r1:r1!==r2&&r2!==r3&&r3!==r4&&r4!==r5?r1:r1==='BIG'?'SMALL':'BIG';const bc=s.slice(0,5).filter(x=>x==='BIG').length;if(bc>=4)p='SMALL';else if(5-bc>=4)p='BIG';return p;}
+        function aPR(s,n){if(s.length<10)return'SMALL';const lb=n.slice(0,10).filter(x=>x>=5).length;const c={BIG:0,SMALL:0};s.slice(0,3).forEach(x=>c[x]++);let p=c.BIG>c.SMALL?'BIG':'SMALL';if(lb>6&&p==='SMALL')p='BIG';if((10-lb)>6&&p==='BIG')p='SMALL';return p;}
+        function aTV(n){if(n.length<10)return'BIG';const m=(n.slice(0,5).reduce((a,b)=>a+b,0)/5)-(n.slice(0,10).reduce((a,b)=>a+b,0)/10);return m>0.5?'BIG':m<-0.5?'SMALL':n[0]>=5?'BIG':'SMALL';}
+        function aNS(n){return n.length<5?'SMALL':(n.slice(0,5).reduce((a,b)=>a+b,0)%10)>=5?'BIG':'SMALL';}
+
+        function proc(data) {
+            if(!data||data.length<10) return null;
+            const nums=data.map(i=>parseInt(i.number));
+            const sizes=nums.map(n=>n>=5?'BIG':'SMALL');
+            const pat=sizes.slice(0,9).reverse().map(s=>s==='BIG'?'B':'S').join('');
+            const dbM=PDB[pat]||null;
+            let models=[
+                {n:"S3",v:aS3(nums)}, {n:"CTH",v:aCTH(nums)}, {n:"JOE",v:aJG(sizes)},
+                {n:"ADTX",v:aAD(sizes)}, {n:"PRO",v:aPR(sizes,nums)}, {n:"TVIP",v:aTV(nums)}, {n:"MOD",v:aNS(nums)}
+            ];
+            let fp='WAIT';
+            if(dbM){
+                fp=dbM;
+            } else {
+                let bc=0,sc=0;
+                models.forEach(m=>m.v==='BIG'?bc++:sc++);
+                fp=bc>sc?'BIG':'SMALL';
+            }
+            return {fp};
+        }
+
+        // --- BDG 30s Server Time Sync ---
+        let sDiff = 0;
+        const TM_API = "https://api.bdg88zf.com/api/webapi/GetServerTime";
+        async function syncST() {
+            try {
+                const r = await fetch(TM_API);
+                const j = await r.json();
+                sDiff = new Date(j.data.serverTime).getTime() - Date.now();
+            } catch(e) {}
+        }
+
+        const API_URL_30S = 'https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json';
+
+        async function startEngine() {
+            await syncST();
+
+            // --- 30s Timer Loop ---
+            setInterval(() => {
+                const now = Date.now() + sDiff;
+                const d = 30;
+                const rem = d - (Math.floor(now / 1000) % d);
+                let displayRem = rem < 10 ? '0' + rem : rem;
+                
+                const timerEl = document.getElementById('countdown');
+                timerEl.textContent = displayRem + 's';
+                timerEl.style.color = rem <= 5 ? '#ff003c' : '#00e5ff';
+            }, 300);
+
+            // --- 30s Data Fetching & Result Loop ---
+            setInterval(async () => {
+                try {
+                    const response = await fetch(API_URL_30S + '?pageNo=1&pageSize=20&t=' + Date.now());
+                    const data = await response.json();
+                    const list = data.data.list;
+                    const latestRecord = list[0]; 
+                    const p = latestRecord.issueNumber;
+                    const num = parseInt(latestRecord.number);
+                    const actualSize = num >= 5 ? "BIG" : "SMALL";
+
+                    if (lastP !== p) {
+                        if (nextP && lastP && nextP !== "WAIT") {
+                            const isWin = (nextP === actualSize) || targetNums.includes(num);
+                            
+                            if(isWin) { 
+                                wins++; 
+                                currentLevel = 1; 
+                            } else { 
+                                losses++; 
+                                currentLevel++; 
+                                if(currentLevel > 4) currentLevel = 1; 
+                            }
+                            
+                            document.getElementById('win-count').innerText = wins;
+                            document.getElementById('loss-count').innerText = losses;
+                            document.getElementById('mLevel').innerText = `MARTINGALE: L${currentLevel}`;
+                            
+                            sigCount++;
+                            document.getElementById('sig-count').innerText = sigCount;
+                        }
+
+                        lastP = p;
+
+                        // --- APPLYING 30S NEW ALGORITHM ---
+                        const a = proc(list);
+                        if(a) {
+                            nextP = a.fp;
+                        } else {
+                            nextP = "WAIT";
+                        }
+
+                        // Target Nums Generator based on new Prediction
+                        const lastNums = list.slice(0, 5).map(x => parseInt(x.number));
+                        const sum = lastNums.reduce((acc, curr) => acc + curr, 0);
+                        if (nextP === "BIG") {
+                            targetNums = (sum > 20) ? [0, 2] : [1, 3];
+                        } else if (nextP === "SMALL") {
+                            targetNums = (sum < 25) ? [7, 9] : [6, 8];
+                        } else {
+                            targetNums = ["?", "?"];
+                        }
+
+                        const nextPeriodStr = (BigInt(p) + 1n).toString();
+                        document.getElementById('period-display').textContent = "P: " + nextPeriodStr.slice(-4);
+                        
+                        const lbl = document.getElementById('pred-label');
+                        lbl.textContent = nextP;
+                        lbl.className = nextP === 'SMALL' ? 'pred-value pred-small' : 'pred-value pred-big';
+                        
+                        document.getElementById('numRow').innerHTML = `<div class="num-circle">${targetNums[0]}</div><div class="num-circle">${targetNums[1]}</div>`;
+                        
+                        triggerAnimation();
+                    }
+
+                } catch (e) {}
+            }, 1000); // Check fast for 30s quick updates
+        }
+
+        // --- Draggable System ---
+        const boxDrag = document.getElementById('overlay-box'), dragEl = document.getElementById('overlay-wrapper');
+        let isDragging = false, startX, startY, startL, startT;
+
+        boxDrag.addEventListener('mousedown', startDragging);
+        boxDrag.addEventListener('touchstart', startDragging, { passive: false });
+
+        function startDragging(e) {
+            if (['INPUT','BUTTON','A','I', 'LABEL', 'SPAN'].includes(e.target.tagName)) return;
+            if (e.type === 'touchstart') e.preventDefault();
+            isDragging = true;
+            const r = dragEl.getBoundingClientRect();
+            dragEl.style.transform = 'none'; 
+            dragEl.style.left = r.left + 'px'; 
+            dragEl.style.top = r.top + 'px';
+            startL = r.left; startT = r.top;
+            startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+            startY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+            document.addEventListener('mousemove', moveDragging);
+            document.addEventListener('touchmove', moveDragging, { passive: false });
+            document.addEventListener('mouseup', stopDragging);
+            document.addEventListener('touchend', stopDragging);
+        }
+
+        function moveDragging(ev) {
+            if (!isDragging) return;
+            ev.preventDefault(); 
+            const cx = ev.type === 'touchmove' ? ev.touches[0].clientX : ev.clientX;
+            const cy = ev.type === 'touchmove' ? ev.touches[0].clientY : ev.clientY;
+            dragEl.style.left = (startL + cx - startX) + 'px';
+            dragEl.style.top = (startT + cy - startY) + 'px';
+        }
+
+        function stopDragging() {
+            isDragging = false;
+            document.removeEventListener('mousemove', moveDragging);
+            document.removeEventListener('touchmove', moveDragging);
+        }
+    </script>
+<script>
+// 🔒 DOMAIN LOCK
+(function () {
+    const allowedDomains = [
+        "4x-vip-hack.blogspot.com",
+        "vip-signal-bot.netlify.app",
+        "localhost"
+    ];
+
+    const domain = location.hostname;
+
+    if (!allowedDomains.includes(domain)) {
+
+        document.documentElement.innerHTML = `
+        <div style="
+            background:black;
+            color:red;
+            width:100vw;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:30px;
+            font-weight:bold;
+            font-family:sans-serif;
+        ">
+            ⛔ ACCESS DENIED ⛔
+        </div>`;
+
+        setTimeout(() => {
+            location.href = "https://t.me/AKASH_VHAI444";
+        }, 2000);
+
+        throw new Error("Blocked");
+    }
+})();
+
+/</body>
+</html><!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html>
